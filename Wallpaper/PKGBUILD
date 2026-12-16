@@ -17,7 +17,7 @@ pkgname=(
   parch-wallpaper-sketchy-background
   parch-wallpapers
 )
-pkgver=2.5
+pkgver=2.6
 pkgrel=1
 pkgdesc='Meta package for all Parch Linux wallpapers'
 arch=("any")
@@ -162,6 +162,12 @@ _install_folder() {
     install -d "${pkgdir}/usr/share/wallpapers/${folder_name}"
     find "$folder" -maxdepth 1 -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.svg" \) \
         -exec install -Dm644 -t "${pkgdir}/usr/share/wallpapers/${folder_name}/" {} +
+    mkdir -p "${pkgdir}/usr/share/backgrounds"
+    for dir in "${pkgdir}/usr/share/wallpapers/"*/; do
+    [ -d "$dir" ] || continue
+    ln -sn "../wallpapers/$(basename "$dir")" \
+        "${pkgdir}/usr/share/backgrounds/$(basename "$dir")"
+    done
 
     if [[ -f "$xml_file" ]]; then
         install -Dm644 "$xml_file" \
