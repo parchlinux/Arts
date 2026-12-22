@@ -1,7 +1,7 @@
 # Maintainer: Parch Linux Distribution Team <feedback@parchlinux.ir>
 
 pkgname=parch-modern-backgrounds
-pkgver=1.0.5
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Parch Linux Modern Wallpapers'
 arch=('any')
@@ -14,5 +14,7 @@ package() {
     cd "wallpapers"
     install -d "${pkgdir}/usr/share/wallpapers/modern/"
     install -Dm 644 *.jpg "${pkgdir}/usr/share/wallpapers/modern/"
+    mkdir -p "${pkgdir}/usr/share/backgrounds"
+    ln -s "${pkgdir}/usr/share/wallpapers/modern/" "${pkgdir}/usr/share/backgrounds"
     install -Dm 644 modern-backgrounds.xml "${pkgdir}/usr/share/gnome-background-properties/modern-backgrounds.xml"
 }
